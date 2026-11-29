@@ -1,0 +1,115 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <strong>SMS Portal</strong>
+        <a href="#" onclick="showSection('home')">Home Page</a>
+        <a href="#" onclick="showSection('addLibrary')">Add Library</a>
+        <a href="#" onclick="showSection('addGroup')">Add Group</a>
+        <a href="#" onclick="showSection('addMessage')">Add Message</a>
+        <a href="#" onclick="showSection('addContact')">Add Contact</a>
+
+    </nav>
+
+    <!-- Home Section -->
+    <div id="homeSection" class="section" style="display: block;">
+        <h2 style="color: white; text-align: center;">Welcome to the My SMS Portal</h2>
+
+        <div class="container">
+            <div class="column">
+                <h3>Library</h3>
+                <ul id="libraryList">
+                </ul>
+
+                <h3 id="messageHeader" style="display: block;">Messages</h3>
+                <ul id="messageList" style="display: none;"></ul>
+            </div>
+
+            <div class="center">
+                <h3>Send SMS</h3>
+                <input type="text" id="smsName" placeholder="Name" >
+                <span id="nameError" class="error"></span>
+
+                <input type="tel" id="smsMobile" placeholder="Mobile" >
+                <span id="mobileError" class="error"></span>
+
+                <input type="email" id="smsEmail" placeholder="Email" >
+                <span id="emailError" class="error"></span>
+
+                <textarea id="smsMessage" placeholder="Enter Message"></textarea>
+                <span id="messageError" class="error"></span>
+                <br>
+                <button onclick="sendSMS()" >Send SMS</button>
+            </div>
+
+            <div class="column">
+                <h3>Groups</h3>
+                <ul id="groupList">
+                </ul>
+
+                <h3 id="contactHeader" style="display: block;">Contact Details</h3>
+                <ul id="contactList" style="display: none;"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Library Section -->
+    <div id="addLibrarySection" class="section" style="display: none;">
+        <h3>Add Library</h3>
+        <input type="text" id="libInput" placeholder="Library Name">
+        <span id="libError" class="error"></span>
+        <button onclick="addLibrary()">Add</button>
+    </div>
+
+    <!-- Add Group Section -->
+    <div id="addGroupSection" class="section" style="display: none;">
+        <h3>Add Group</h3>
+        <input type="text" id="groupInput" placeholder="Group Name">
+        <span id="groupError" class="error"></span>
+        <button onclick="addGroup()">Add</button>
+    </div>
+
+    <!-- Add Message Section -->
+    <div id="addMessageSection" class="section" style="display: none;">
+        <h3>Add Message</h3>
+        <select id="msgLibrary"></select>
+        <textarea id="msgText" placeholder="Message"></textarea>
+        <span id="messageError" class="error"></span>
+        <button onclick="addMessage()">Add</button>
+    </div>
+
+    <!-- Add Contact Section -->
+    <div id="addContactSection" class="section" style="display: none;">
+        <h3>Add Contact</h3>
+        <select id="contactGroup"></select>
+        <input type="text" id="contactName" placeholder="Name">
+        <span id="nameErrorContact" class="error"></span>
+        <input type="tel" id="contactMobile" placeholder="Mobile">
+        <span id="mobileErrorContact" class="error"></span>
+        <input type="email" id="contactEmail" placeholder="Email">
+        <span id="emailErrorContact" class="error"></span>
+        <button onclick="addContact()">Add</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // To show home only when the page reloads
+        showSection('home');
+        renderHome();
+    </script>
+
+
+
+    <span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span>
+</body>
+
+</html>
